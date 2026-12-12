@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Life Sciences &mdash; The Living Practice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root{
+  --bg:#FAF5ED;--bg-card:#FFFBF5;
+  --text:#2C1A0E;--text-mid:#6B4C30;--text-muted:#9A7858;
+  --gold:#C8962E;--gold-dk:#854F0B;--gold-lt:#F5D898;--gold-pale:#FBF2E0;
+  --sage:#5A8A5A;
+  --border:#E0CDB0;--border-lt:#EDE0CA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',Georgia,sans-serif;font-size:15px;line-height:1.7}
+
+#top-nav{position:sticky;top:0;z-index:100;background:rgba(250,245,237,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.45rem 1.2rem .5rem}
+.nav-global{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.nav-home{font-size:11px;color:var(--text-muted);text-decoration:none;padding-right:.6rem;border-right:1px solid var(--border);margin-right:.15rem;white-space:nowrap;letter-spacing:.06em}
+.nav-home:hover{color:var(--gold-dk)}
+.nav-page{font-size:11.5px;color:var(--text-muted);text-decoration:none;padding:3px 11px;border-radius:14px;border:1px solid transparent;transition:all .15s;white-space:nowrap}
+.nav-page:hover{border-color:var(--border);color:var(--text)}
+.nav-page.current{background:var(--gold-pale);border-color:var(--gold-lt);color:var(--gold-dk)}
+
+main{max-width:760px;margin:0 auto;padding:2.5rem 1.2rem 2rem}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:400;letter-spacing:.03em;margin-bottom:.25rem}
+.subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-muted);letter-spacing:.12em;font-size:1rem;margin-bottom:2rem}
+h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--text);margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--gold-lt)}
+p{color:var(--text-mid);line-height:1.85;margin-bottom:1rem}
+a.inline{color:var(--gold-dk);border-bottom:1px solid var(--gold-lt);text-decoration:none}
+a.inline:hover{border-color:var(--gold)}
+.note{background:var(--gold-pale);border:1px solid var(--gold-lt);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:.85rem 1.1rem;margin:1.25rem 0;font-size:13.5px;color:var(--text-mid);line-height:1.7}
+
+/* REFERENCE LIST */
+.refs{margin:1.2rem 0}
+details.ref{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;margin-bottom:.5rem;overflow:hidden}
+details.ref[open]{border-color:var(--gold-lt)}
+details.ref summary{cursor:pointer;padding:.75rem 1rem;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .15s}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary:hover{background:var(--gold-pale)}
+details.ref summary .n{font-family:'DM Sans',sans-serif;font-size:10.5px;letter-spacing:.1em;color:var(--text-muted);white-space:nowrap}
+details.ref[open] summary{border-bottom:1px solid var(--border-lt);background:var(--gold-pale)}
+.ref-body{padding:.85rem 1rem 1rem}
+.ref-cat{font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin:.7rem 0 .3rem}
+.ref-cat:first-child{margin-top:0}
+.ref-list{list-style:none;margin:0;padding:0}
+.ref-list li{font-size:13px;color:var(--text-mid);line-height:1.6;padding:.22rem 0;border-bottom:1px solid var(--border-lt)}
+.ref-list li:last-child{border-bottom:none}
+.ref-list a{color:var(--gold-dk);text-decoration:none;border-bottom:1px solid var(--gold-lt)}
+.ref-list a:hover{border-color:var(--gold)}
+.ref-list .nolink{color:var(--text-mid)}
+.ref-list .pub{color:var(--text-muted);font-size:11.5px}
+.ref-go{display:inline-block;margin-top:.7rem;font-size:12px;color:var(--gold-dk);text-decoration:none;border-bottom:1px solid var(--gold-lt)}
+
+.lp-feedback{max-width:760px;margin:0 auto;padding:1rem 1.2rem 3rem}
+.lp-feedback-inner{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.5rem 1.25rem}
+.lp-feedback h2{border:none;margin:0 0 .3rem;padding:0}
+.lp-fb-sub{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:1rem}
+.lp-fb-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
+.lp-fb-row input,.lp-fb-row select{padding:.55rem .8rem;font-size:13px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;outline:none}
+.lp-fb-row input{flex:1;min-width:220px}
+.lp-fb-row input:focus,.lp-fb-row select:focus,.lp-feedback textarea:focus{border-color:var(--gold)}
+.lp-feedback textarea{width:100%;min-height:90px;padding:.6rem .8rem;font-size:13px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;resize:vertical;margin-bottom:.7rem}
+.lp-fb-send{padding:.55rem 1.4rem;font-size:13px;border:1px solid var(--gold);border-radius:20px;background:var(--gold-pale);color:var(--gold-dk);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.lp-fb-send:hover{background:var(--gold-lt)}
+.lp-fb-hint{font-size:11px;color:var(--text-muted);margin-top:.6rem;line-height:1.5}
+.byline{text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);padding-bottom:2rem}
+.byline a{color:inherit;text-decoration:none}
+
+.nav-group{position:relative;display:inline-flex;align-items:center}
+.nav-caret{font-size:9px;opacity:.5;margin-left:-6px;margin-right:1px;cursor:pointer;padding:2px 5px;user-select:none;line-height:1}
+.nav-group:hover .nav-caret{opacity:1}
+.nav-menu{display:none;position:absolute;left:0;top:100%;margin-top:5px;min-width:182px;padding:5px;border-radius:10px;background:var(--bg,#0b0e1a);border:1px solid var(--border,rgba(255,255,255,.16));box-shadow:0 10px 28px rgba(0,0,0,.45);z-index:400}
+.nav-group:hover .nav-menu,.nav-group:focus-within .nav-menu,.nav-group.open .nav-menu{display:block}
+.nav-menu a{display:block;font-size:11.5px;line-height:1.5;color:var(--text-muted,rgba(240,230,211,.58));text-decoration:none;padding:6px 10px;border-radius:7px;border:0;white-space:nowrap;background:none}
+.nav-menu a:hover{color:var(--text,#f0e6d3);background:rgba(128,128,128,.16)}
+.nav-menu a.current{color:var(--gold-dk,#F0C674)}
+@media(max-width:760px){.nav-group{display:block;flex-basis:100%;width:100%}.nav-menu{position:static;display:flex;flex-wrap:wrap;gap:1px;margin:1px 0 3px;min-width:0;background:none;border:0;box-shadow:none;padding:0 0 0 12px}.nav-caret{display:none}.nav-menu a{font-size:10.5px;padding:3px 6px;opacity:.85}}
+</style>
+<style id="lp-responsive">
+/* Readability + responsive pass (2026): larger, viewport-adaptive body text and
+   comfortable device-aware side margins. Remove this whole block to revert. */
+main p, main li, main blockquote, main dd{
+  font-size:clamp(1rem, 0.94rem + 0.42vw, 1.2rem) !important;
+  line-height:1.78;
+}
+main{
+  padding-left:clamp(1.15rem, 4vw, 2.75rem) !important;
+  padding-right:clamp(1.15rem, 4vw, 2.75rem) !important;
+}
+</style>
+</head>
+<body>
+
+<nav id="top-nav">
+  <div class="nav-global">
+    <a href="index.html" class="nav-home">The Living Practice</a>
+    <a href="yama.html" class="nav-page">Yama</a>
+    <a href="niyama.html" class="nav-page">Niyama</a>
+    <span class="nav-group"><a href="yoga-family-tree.html" class="nav-page">Asana</a><span class="nav-caret" tabindex="0" role="button" aria-label="Asana submenu">&#9662;</span><span class="nav-menu"><a href="yoga-family-tree.html">The pose family tree</a><a href="asana-sequencing.html">Sequencing</a><a href="yoga-muscle-diagram.html">Muscle diagram</a></span></span>
+    <a href="pranayama.html" class="nav-page">Pranayama</a>
+    <a href="pratyahara.html" class="nav-page">Pratyahara</a>
+    <a href="dharana.html" class="nav-page">Dharana</a>
+    <a href="meditation.html" class="nav-page">Dhyana</a>
+    <a href="samadhi.html" class="nav-page">Samadhi</a>
+    <span class="nav-group"><a href="philosophy.html" class="nav-page">Philosophy</a><span class="nav-caret" tabindex="0" role="button" aria-label="Philosophy submenu">&#9662;</span><span class="nav-menu"><a href="yoga-styles.html">Lineages</a><a href="the-divine.html">The Divine</a><a href="cosmic-banyan.html">Under the Banyan Tree</a></span></span>
+    <span class="nav-group"><a href="life-sciences.html" class="nav-page current">Life Sciences</a><span class="nav-caret" tabindex="0" role="button" aria-label="Life Sciences submenu">&#9662;</span><span class="nav-menu"><a href="yoga-therapy.html">Yoga therapy</a><a href="ayurveda.html">Ayurveda</a></span></span>
+    <a href="glossary.html" class="nav-page">Glossary</a>
+    <a href="about.html" class="nav-page">About</a>
+    <a href="support.html" class="nav-page">Support</a>
+  </div>
+</nav>
+
+<main>
+  <h1>Life Sciences</h1>
+  <div class="subtitle">The applied systems that grew alongside the eight limbs</div>
+
+  <h2>Not limbs, and not decoration</h2>
+  <p>Yoga therapy and ayurveda both appear constantly in yoga spaces, and both are regularly described as if they were part of the eight-limbed path. They are not. Patanjali&rsquo;s Yoga Sutra names eight limbs and neither of these is among them. Keeping that straight matters, because it is the difference between a practice the tradition prescribes and a system the tradition grew beside.</p>
+  <p>What they share with the limbs is a vocabulary and a direction. Both work with <em>prana</em>. Both assume that body, breath and mind are one connected thing rather than three. Both end up prescribing practice. That kinship is real, and it is why they live together on this site rather than being filed away as something else entirely.</p>
+
+  <h2>The two pages</h2>
+
+  <div class="ref">
+    <div class="ref-body">
+      <h3 style="margin:0 0 .3rem">Yoga therapy</h3>
+      <p style="margin:0">Practice shaped to the person, <em>yoga cikitsa</em>. How the Viniyoga tradition adapts posture, breath, sound and sequence to one person&rsquo;s condition, read through Gary Kraftsow&rsquo;s <em>Yoga for Wellness</em>, with the research on what adapted practice has and has not been shown to do.</p>
+      <a class="ref-go" href="yoga-therapy.html">Open yoga therapy &rarr;</a>
+    </div>
+  </div>
+
+  <div class="ref">
+    <div class="ref-body">
+      <h3 style="margin:0 0 .3rem">Ayurveda</h3>
+      <p style="margin:0">Yoga&rsquo;s sister science, on its own terms. The vocabulary of the doshas, agni, ama and the daily routine, taken from the classical texts rather than from wellness marketing, with the evidence weighed separately from the teaching.</p>
+      <a class="ref-go" href="ayurveda.html">Open ayurveda &rarr;</a>
+    </div>
+  </div>
+
+  <h2>Where each one actually comes from</h2>
+  <p>Ayurveda is the older of the two and the more independent. It has its own canon, the Charaka Samhita, the Sushruta Samhita and the Ashtanga Hridaya, its own practitioners and its own theory of what a person is made of. It was never a branch of yoga. The two systems grew in the same world, borrowed from each other steadily, and were practiced by the same people, which is how the phrase sister sciences arose and why it is more accurate than calling ayurveda a part of yoga.</p>
+  <p>Yoga therapy runs the other way. It is recent as a named field, built in the twentieth century out of the Krishnamacharya lineage, where a practice was fitted to the student in front of the teacher rather than taught from a syllabus. Its founding idea, that a posture has value for what it does in a particular body rather than for its shape, is a claim about <em>function over form</em> that the therapy page traces in detail. The limbs supply its raw material. The adapting is its own contribution.</p>
+
+  <div class="note">
+    These pages describe what practitioners do and what the texts say, and they are not medical advice. Where trials exist I give what they found and how strong the finding is, including the ones that came back null. Pain that is sharp, radiating, numb or new goes to a clinician before it comes to the mat.
+  </div>
+
+  <h2>Where to go next</h2>
+  <p>The eight limbs themselves begin at <a class="inline" href="yama.html">yama</a> and run through to <a class="inline" href="samadhi.html">samadhi</a>. The thinking and the stories behind them sit under <a class="inline" href="philosophy.html">philosophy</a>. The vocabulary used across both, Sanskrit and anatomical, is gathered in the <a class="inline" href="glossary.html">glossary</a>.</p>
+</main>
+
+<section id="lp-dana" style="max-width:760px;margin:0 auto;padding:1.5rem 1.2rem 0">
+  <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between;background:var(--gold-pale);border:1px solid var(--gold-lt);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:1rem 1.2rem">
+    <div style="flex:1;min-width:250px">
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--gold-dk);margin-bottom:.2rem">Dana, the practice of giving</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.6">If this work has served you and you are able to give, a gift keeps the Living Practice online and holds the door open behind you.</div>
+    </div>
+    <a href="support.html" style="white-space:nowrap;padding:.5rem 1.2rem;font-size:13px;border:1px solid var(--gold);border-radius:20px;background:var(--bg-card);color:var(--gold-dk);text-decoration:none">Support this work &rarr;</a>
+  </div>
+</section>
+
+<section class="lp-feedback" id="lp-feedback">
+  <div class="lp-feedback-inner">
+    <h2>Questions, corrections, requests</h2>
+    <p class="lp-fb-sub">This site is a living resource. If a source deserves a second look, a story is told differently in your lineage, or there is a pose or topic you would like added, write below. Corrections are welcomed with gratitude.</p>
+    <form id="lp-fb-form">
+      <div class="lp-fb-row">
+        <input type="email" id="lp-fb-email" required placeholder="Your email address"/>
+        <select id="lp-fb-type">
+          <option>Question</option>
+          <option>Correction</option>
+          <option>Request</option>
+        </select>
+      </div>
+      <textarea id="lp-fb-msg" required placeholder="Your question, correction, or request. For corrections, a source helps."></textarea>
+      <button type="submit" class="lp-fb-send">Send</button>
+      <div class="lp-fb-hint">Your message sends from this page. If it cannot get through, your email app opens instead.</div>
+    </form>
+  </div>
+</section>
+
+<div class="byline"><a href="https://allykrupar.com" target="_blank" rel="noopener">allykrupar.com</a></div>
+
+<script>
+document.getElementById('lp-fb-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var em=document.getElementById('lp-fb-email').value.trim();
+  var ty=document.getElementById('lp-fb-type').value;
+  var ms=document.getElementById('lp-fb-msg').value.trim();
+  var pg=location.pathname.split('/').pop()||'index.html';
+  var btn=document.querySelector('#lp-fb-form .lp-fb-send');
+  var prev=btn.textContent;btn.disabled=true;btn.textContent='Sending\u2026';
+  fetch('https://formsubmit.co/ajax/rootedaction@gmail.com',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({email:em,type:ty,message:ms,page:pg,
+      _subject:'The Living Practice: '+ty+' ('+pg+')',_captcha:'false',_template:'table'})
+  }).then(function(r){if(!r.ok)throw new Error('send failed');return r.json();})
+  .then(function(){
+    var inner=document.querySelector('.lp-feedback-inner');
+    inner.innerHTML='<h2>Received with gratitude</h2><p class="lp-fb-sub">Your '+ty.toLowerCase()+' is on its way. Thank you for helping this living resource grow.</p>';
+  })
+  .catch(function(){
+    btn.disabled=false;btn.textContent=prev;
+    var sub='The Living Practice: '+ty+' ('+pg+')';
+    var body='From: '+em+'\nPage: '+pg+'\nType: '+ty+'\n\n'+ms;
+    location.href='mailto:rootedaction@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  });
+});
+</script>
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest) return;
+    var caret=t.closest('.nav-caret');
+    var grp=caret?caret.parentNode:null;
+    var all=document.querySelectorAll('.nav-group.open');
+    for(var i=0;i<all.length;i++){ if(all[i]!==grp) all[i].classList.remove('open'); }
+    if(caret){ e.preventDefault(); e.stopPropagation(); grp.classList.toggle('open'); }
+  });
+})();
+</script>
+</body>
+</html>
