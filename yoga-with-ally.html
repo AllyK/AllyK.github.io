@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Living Practice Yoga with Ally &mdash; The Living Practice</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root{
+  --bg:#FAF5ED;--bg-card:#FFFBF5;
+  --text:#2C1A0E;--text-mid:#6B4C30;--text-muted:#9A7858;
+  --gold:#C8962E;--gold-dk:#854F0B;--gold-lt:#F5D898;--gold-pale:#FBF2E0;
+  --sage:#5A8A5A;
+  --border:#E0CDB0;--border-lt:#EDE0CA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',Georgia,sans-serif;font-size:15px;line-height:1.7}
+
+#top-nav{position:sticky;top:0;z-index:100;background:rgba(250,245,237,0.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);padding:.45rem 1.2rem .5rem}
+.nav-global{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.nav-home{font-size:11px;color:var(--text-muted);text-decoration:none;padding-right:.6rem;border-right:1px solid var(--border);margin-right:.15rem;white-space:nowrap;letter-spacing:.06em}
+.nav-home:hover{color:var(--gold-dk)}
+.nav-page{font-size:11.5px;color:var(--text-muted);text-decoration:none;padding:3px 11px;border-radius:14px;border:1px solid transparent;transition:all .15s;white-space:nowrap}
+.nav-page:hover{border-color:var(--border);color:var(--text)}
+.nav-page.current{background:var(--gold-pale);border-color:var(--gold-lt);color:var(--gold-dk)}
+
+main{max-width:760px;margin:0 auto;padding:2.5rem 1.2rem 2rem}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,2.8rem);font-weight:400;letter-spacing:.03em;margin-bottom:.25rem}
+.subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-muted);letter-spacing:.12em;font-size:1rem;margin-bottom:2rem}
+h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--text);margin:2rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid var(--gold-lt)}
+p{color:var(--text-mid);line-height:1.85;margin-bottom:1rem}
+a.inline{color:var(--gold-dk);border-bottom:1px solid var(--gold-lt);text-decoration:none}
+a.inline:hover{border-color:var(--gold)}
+.note{background:var(--gold-pale);border:1px solid var(--gold-lt);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:.85rem 1.1rem;margin:1.25rem 0;font-size:13.5px;color:var(--text-mid);line-height:1.7}
+
+/* REFERENCE LIST */
+.refs{margin:1.2rem 0}
+details.ref{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;margin-bottom:.5rem;overflow:hidden}
+details.ref[open]{border-color:var(--gold-lt)}
+details.ref summary{cursor:pointer;padding:.75rem 1rem;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:background .15s}
+details.ref summary::-webkit-details-marker{display:none}
+details.ref summary:hover{background:var(--gold-pale)}
+details.ref summary .n{font-family:'DM Sans',sans-serif;font-size:10.5px;letter-spacing:.1em;color:var(--text-muted);white-space:nowrap}
+details.ref[open] summary{border-bottom:1px solid var(--border-lt);background:var(--gold-pale)}
+.ref-body{padding:.85rem 1rem 1rem}
+.ref-cat{font-size:9.5px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--text-muted);margin:.7rem 0 .3rem}
+.ref-cat:first-child{margin-top:0}
+.ref-list{list-style:none;margin:0;padding:0}
+.ref-list li{font-size:13px;color:var(--text-mid);line-height:1.6;padding:.22rem 0;border-bottom:1px solid var(--border-lt)}
+.ref-list li:last-child{border-bottom:none}
+.ref-list a{color:var(--gold-dk);text-decoration:none;border-bottom:1px solid var(--gold-lt)}
+.ref-list a:hover{border-color:var(--gold)}
+.ref-list .nolink{color:var(--text-mid)}
+.ref-list .pub{color:var(--text-muted);font-size:11.5px}
+.ref-go{display:inline-block;margin-top:.7rem;font-size:12px;color:var(--gold-dk);text-decoration:none;border-bottom:1px solid var(--gold-lt)}
+
+.lp-feedback{max-width:760px;margin:0 auto;padding:1rem 1.2rem 3rem}
+.lp-feedback-inner{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.5rem 1.25rem}
+.lp-feedback h2{border:none;margin:0 0 .3rem;padding:0}
+.lp-fb-sub{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:1rem}
+.lp-fb-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
+.lp-fb-row input,.lp-fb-row select{padding:.55rem .8rem;font-size:13px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;outline:none}
+.lp-fb-row input{flex:1;min-width:220px}
+.lp-fb-row input:focus,.lp-fb-row select:focus,.lp-feedback textarea:focus{border-color:var(--gold)}
+.lp-feedback textarea{width:100%;min-height:90px;padding:.6rem .8rem;font-size:13px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;outline:none;resize:vertical;margin-bottom:.7rem}
+.lp-fb-send{padding:.55rem 1.4rem;font-size:13px;border:1px solid var(--gold);border-radius:20px;background:var(--gold-pale);color:var(--gold-dk);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.lp-fb-send:hover{background:var(--gold-lt)}
+.lp-fb-hint{font-size:11px;color:var(--text-muted);margin-top:.6rem;line-height:1.5}
+.byline{text-align:center;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);padding-bottom:2rem}
+.byline a{color:inherit;text-decoration:none}
+
+.nav-group{position:relative;display:inline-flex;align-items:center}
+.nav-caret{font-size:9px;opacity:.5;margin-left:-6px;margin-right:1px;cursor:pointer;padding:2px 5px;user-select:none;line-height:1}
+.nav-group:hover .nav-caret{opacity:1}
+.nav-menu{display:none;position:absolute;left:0;top:100%;margin-top:5px;min-width:182px;padding:5px;border-radius:10px;background:var(--bg,#0b0e1a);border:1px solid var(--border,rgba(255,255,255,.16));box-shadow:0 10px 28px rgba(0,0,0,.45);z-index:400}
+.nav-group:hover .nav-menu,.nav-group:focus-within .nav-menu,.nav-group.open .nav-menu{display:block}
+.nav-menu a{display:block;font-size:11.5px;line-height:1.5;color:var(--text-muted,rgba(240,230,211,.58));text-decoration:none;padding:6px 10px;border-radius:7px;border:0;white-space:nowrap;background:none}
+.nav-menu a:hover{color:var(--text,#f0e6d3);background:rgba(128,128,128,.16)}
+.nav-menu a.current{color:var(--gold-dk,#F0C674)}
+@media(max-width:760px){.nav-group{display:block;flex-basis:100%;width:100%}.nav-menu{position:static;display:flex;flex-wrap:wrap;gap:1px;margin:1px 0 3px;min-width:0;background:none;border:0;box-shadow:none;padding:0 0 0 12px}.nav-caret{display:none}.nav-menu a{font-size:10.5px;padding:3px 6px;opacity:.85}}
+
+.lede{font-size:1.02rem;line-height:1.85;color:var(--text-mid);max-width:680px}
+.cls{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);padding:1rem 1.15rem;margin:.75rem 0;display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap}
+.cls-when{min-width:116px;flex-shrink:0}
+.cls-day{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--gold-dk);line-height:1.1}
+.cls-date{font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--text-muted)}
+.cls-main{flex:1;min-width:220px}
+.cls-title{font-family:'Cormorant Garamond',serif;font-size:1.28rem;margin:0 0 .18rem}
+.cls-meta{font-size:.78rem;color:var(--text-muted);letter-spacing:.05em;margin-bottom:.4rem}
+.cls-note{font-size:.9rem;color:var(--text-mid);margin:0 0 .55rem}
+.btn{display:inline-block;font-size:.8rem;letter-spacing:.06em;padding:.42rem 1rem;border-radius:16px;border:1px solid var(--gold);color:var(--gold-dk);text-decoration:none;background:var(--gold-pale)}
+.btn:hover{background:var(--gold-lt)}
+.tagline{display:inline-block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);border:1px solid var(--sage);border-radius:10px;padding:1px 8px;margin-left:.4rem;vertical-align:middle}
+.vidgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin:.8rem 0}
+.vid{border:1px solid var(--border);border-radius:12px;background:var(--bg-card);overflow:hidden}
+.vid-frame{position:relative;aspect-ratio:16/9;background:var(--gold-pale);display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;width:100%;padding:0}
+.vid-frame span{font-size:.8rem;color:var(--gold-dk);letter-spacing:.08em}
+.vid-frame iframe,.vid-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-body{padding:.75rem .95rem 1rem}
+.vid-title{font-family:'Cormorant Garamond',serif;font-size:1.15rem;margin:0 0 .2rem}
+.vid-meta{font-size:.76rem;color:var(--text-muted);letter-spacing:.05em;margin-bottom:.35rem}
+.vid-body p{font-size:.88rem;color:var(--text-mid);margin:0}
+.empty{border:1px dashed var(--border);border-radius:12px;padding:1.1rem 1.2rem;color:var(--text-muted);font-size:.92rem;background:transparent}
+</style>
+<style id="lp-responsive">
+/* Readability + responsive pass (2026): larger, viewport-adaptive body text and
+   comfortable device-aware side margins. Remove this whole block to revert. */
+main p, main li, main blockquote, main dd{
+  font-size:clamp(1rem, 0.94rem + 0.42vw, 1.2rem) !important;
+  line-height:1.78;
+}
+main{
+  padding-left:clamp(1.15rem, 4vw, 2.75rem) !important;
+  padding-right:clamp(1.15rem, 4vw, 2.75rem) !important;
+}
+</style>
+</head>
+<body>
+
+<nav id="top-nav">
+  <div class="nav-global">
+    <a href="index.html" class="nav-home">The Living Practice</a>
+    <a href="yama.html" class="nav-page">Yama</a>
+    <a href="niyama.html" class="nav-page">Niyama</a>
+    <span class="nav-group"><a href="yoga-family-tree.html" class="nav-page">Asana</a><span class="nav-caret" tabindex="0" role="button" aria-label="Asana submenu">&#9662;</span><span class="nav-menu"><a href="yoga-family-tree.html">The pose family tree</a><a href="asana-sequencing.html">Sequencing</a><a href="yoga-muscle-diagram.html">Muscle diagram</a></span></span>
+    <a href="pranayama.html" class="nav-page">Pranayama</a>
+    <a href="pratyahara.html" class="nav-page">Pratyahara</a>
+    <a href="dharana.html" class="nav-page">Dharana</a>
+    <a href="meditation.html" class="nav-page">Dhyana</a>
+    <a href="samadhi.html" class="nav-page">Samadhi</a>
+    <span class="nav-group"><a href="philosophy.html" class="nav-page current">Philosophy</a><span class="nav-caret" tabindex="0" role="button" aria-label="Philosophy submenu">&#9662;</span><span class="nav-menu"><a href="yoga-styles.html">Lineages</a><a href="the-divine.html">The Divine</a><a href="cosmic-banyan.html">Under the Banyan Tree</a></span></span>
+    <span class="nav-group"><a href="life-sciences.html" class="nav-page">Life Sciences</a><span class="nav-caret" tabindex="0" role="button" aria-label="Life Sciences submenu">&#9662;</span><span class="nav-menu"><a href="yoga-therapy.html">Yoga therapy</a><a href="ayurveda.html">Ayurveda</a></span></span>
+    <a href="yoga-with-ally.html" class="nav-page current">Classes</a>
+    <a href="glossary.html" class="nav-page">Glossary</a>
+    <a href="about.html" class="nav-page">About</a>
+    <a href="support.html" class="nav-page">Support</a>
+  </div>
+</nav>
+
+<main>
+  <h1>Living Practice Yoga with Ally</h1>
+  <div class="subtitle">Free classes, live and recorded</div>
+
+  <p class="lede">The rest of this site is a notebook: where the practices come from, what the research says, and how the pieces fit. This page is the practice itself. Everything here is free, and it stays free.</p>
+  <p>Classes are taught the way the <a href="asana-sequencing.html#cueing">sequencing</a> and <a href="pranayama.html#sec-cueing">breath</a> pages describe: built from the ground up, with a breath called at every large movement, time to notice what changed, and a chair or a wall whenever one helps. Come as you are, in whatever clothes you are already wearing, with whatever your body brought that day.</p>
+
+  <h2>Live classes on Zoom</h2>
+  <div id="classlist"></div>
+  <p style="font-size:.86rem;color:var(--text-muted);margin-top:.6rem">Times are US Eastern. The room opens a few minutes early. You are welcome to keep your camera off the whole time.</p>
+
+  <h2>Recorded practices</h2>
+  <div id="vidlist"></div>
+
+  <h2>What to expect</h2>
+  <p>Most classes run somewhere between twenty and sixty minutes. A mat helps and is not required; a towel, a rug or a carpeted floor all work. Two firm cushions or a folded blanket stand in for blocks, and a scarf or a belt stands in for a strap. If standing is not available to you on a given day, every class has a seated path through it, and I will cue that path aloud rather than leaving you to translate.</p>
+  <p>Nothing is recorded without saying so first. When a class is going to be recorded, it says so in the listing above, and only my own camera and voice are kept.</p>
+
+  <h2>Why it is free</h2>
+  <p>This teaching sits under <a href="about.html">Rooted Action</a>, which is becoming a nonprofit in Washington, DC. The point of that structure is to let the practice reach people whose access to it would otherwise depend on what they can pay. If you have the means and you want to help keep it open, the <a href="support.html">support page</a> explains what a gift does and what it does not do yet. Giving is never a condition of attending.</p>
+</main>
+
+<section id="lp-dana" style="max-width:760px;margin:0 auto;padding:1.5rem 1.2rem 0">
+  <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:space-between;background:var(--gold-pale);border:1px solid var(--gold-lt);border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:1rem 1.2rem">
+    <div style="flex:1;min-width:250px">
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--gold-dk);margin-bottom:.2rem">Dana, the practice of giving</div>
+      <div style="font-size:13px;color:var(--text-mid);line-height:1.6">If this work has served you and you are able to give, a gift keeps the Living Practice online and holds the door open behind you.</div>
+    </div>
+    <a href="support.html" style="white-space:nowrap;padding:.5rem 1.2rem;font-size:13px;border:1px solid var(--gold);border-radius:20px;background:var(--bg-card);color:var(--gold-dk);text-decoration:none">Support this work &rarr;</a>
+  </div>
+</section>
+
+<section class="lp-feedback" id="lp-feedback">
+  <div class="lp-feedback-inner">
+    <h2>Questions, corrections, requests</h2>
+    <p class="lp-fb-sub">This site is a living resource. If a source deserves a second look, a story is told differently in your lineage, or there is a pose or topic you would like added, write below. Corrections are welcomed with gratitude.</p>
+    <form id="lp-fb-form">
+      <div class="lp-fb-row">
+        <input type="email" id="lp-fb-email" required placeholder="Your email address"/>
+        <select id="lp-fb-type">
+          <option>Question</option>
+          <option>Correction</option>
+          <option>Request</option>
+        </select>
+      </div>
+      <textarea id="lp-fb-msg" required placeholder="Your question, correction, or request. For corrections, a source helps."></textarea>
+      <button type="submit" class="lp-fb-send">Send</button>
+      <div class="lp-fb-hint">Your message sends from this page. If it cannot get through, your email app opens instead.</div>
+    </form>
+  </div>
+</section>
+
+<div class="byline"><a href="https://allykrupar.com" target="_blank" rel="noopener">allykrupar.com</a></div>
+
+<script>
+document.getElementById('lp-fb-form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var em=document.getElementById('lp-fb-email').value.trim();
+  var ty=document.getElementById('lp-fb-type').value;
+  var ms=document.getElementById('lp-fb-msg').value.trim();
+  var pg=location.pathname.split('/').pop()||'index.html';
+  var btn=document.querySelector('#lp-fb-form .lp-fb-send');
+  var prev=btn.textContent;btn.disabled=true;btn.textContent='Sending\u2026';
+  fetch('https://formsubmit.co/ajax/rootedaction@gmail.com',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({email:em,type:ty,message:ms,page:pg,
+      _subject:'The Living Practice: '+ty+' ('+pg+')',_captcha:'false',_template:'table'})
+  }).then(function(r){if(!r.ok)throw new Error('send failed');return r.json();})
+  .then(function(){
+    var inner=document.querySelector('.lp-feedback-inner');
+    inner.innerHTML='<h2>Received with gratitude</h2><p class="lp-fb-sub">Your '+ty.toLowerCase()+' is on its way. Thank you for helping this living resource grow.</p>';
+  })
+  .catch(function(){
+    btn.disabled=false;btn.textContent=prev;
+    var sub='The Living Practice: '+ty+' ('+pg+')';
+    var body='From: '+em+'\nPage: '+pg+'\nType: '+ty+'\n\n'+ms;
+    location.href='mailto:rootedaction@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
+  });
+});
+</script>
+<script>
+(function(){
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest) return;
+    var caret=t.closest('.nav-caret');
+    var grp=caret?caret.parentNode:null;
+    var all=document.querySelectorAll('.nav-group.open');
+    for(var i=0;i<all.length;i++){ if(all[i]!==grp) all[i].classList.remove('open'); }
+    if(caret){ e.preventDefault(); e.stopPropagation(); grp.classList.toggle('open'); }
+  });
+})();
+</script>
+
+<script>
+/* ------------------------------------------------------------------
+   TO ADD A CLASS: copy one block into CLASSES and fill it in.
+   date  : "2027-01-14T18:30"  (24-hour, US Eastern, no timezone suffix)
+   mins  : length in minutes
+   link  : the Zoom link, or a registration link if you would rather
+           people sign up first
+   note  : one or two sentences, or ""
+   recorded: true if the class will be recorded, otherwise false
+   Past classes drop off the list on their own.
+   ------------------------------------------------------------------ */
+var CLASSES = [
+  /* {title:"Gentle evening practice", date:"2027-01-14T18:30", mins:45,
+      link:"https://zoom.us/j/XXXXXXXXX", note:"Chair and floor options throughout.",
+      recorded:false}, */
+];
+
+/* ------------------------------------------------------------------
+   TO ADD A RECORDING: copy one block into VIDEOS and fill it in.
+   url : a Vimeo or YouTube link, or a path to a video file you have
+         put in this folder, for example "videos/hips.mp4"
+   Keep uploaded files small. Anything long belongs on Vimeo or
+   YouTube, and the link alone is enough here.
+   ------------------------------------------------------------------ */
+var VIDEOS = [
+  /* {title:"Twenty minutes for a stiff upper back", url:"https://vimeo.com/XXXXXXXXX",
+      mins:20, blurb:"Thoracic rotation and shoulders, standing or seated."}, */
+];
+
+(function(){
+  var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var DAY=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  function parse(s){ var m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(s||""); if(!m) return null;
+    return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]); }
+  function clock(d){ var h=d.getHours(),mm=d.getMinutes(),ap=h<12?"am":"pm"; h=h%12; if(h===0)h=12;
+    return h+(mm?":"+(mm<10?"0":"")+mm:"")+" "+ap; }
+
+  var cl=document.getElementById('classlist');
+  var now=new Date(); now.setHours(0,0,0,0);
+  var up=(CLASSES||[]).map(function(c){ c._d=parse(c.date); return c; })
+        .filter(function(c){ return c._d && c._d>=now; })
+        .sort(function(a,b){ return a._d-b._d; });
+  if(!up.length){
+    cl.innerHTML='<div class="empty">No live classes on the calendar right now. When one is scheduled it appears here, with the Zoom link. If you would like to be told when classes start, send a note through the form at the bottom of this page.</div>';
+  } else {
+    cl.innerHTML=up.map(function(c){
+      return '<div class="cls"><div class="cls-when">'+
+        '<div class="cls-day">'+c._d.getDate()+' '+MON[c._d.getMonth()].slice(0,3)+'</div>'+
+        '<div class="cls-date">'+DAY[c._d.getDay()]+'</div></div>'+
+        '<div class="cls-main"><h3 class="cls-title">'+esc(c.title)+
+        (c.recorded?'<span class="tagline">recorded</span>':'')+'</h3>'+
+        '<div class="cls-meta">'+clock(c._d)+' Eastern'+(c.mins?' &middot; '+c.mins+' minutes':'')+'</div>'+
+        (c.note?'<p class="cls-note">'+esc(c.note)+'</p>':'')+
+        (c.link?'<a class="btn" href="'+esc(c.link)+'" target="_blank" rel="noopener">Join the class</a>':'')+
+        '</div></div>';
+    }).join('');
+  }
+
+  function embed(u){
+    var m=/vimeo\.com\/(?:video\/)?(\d+)/.exec(u);
+    if(m) return {type:"iframe",src:"https://player.vimeo.com/video/"+m[1]};
+    m=/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/.exec(u);
+    if(m) return {type:"iframe",src:"https://www.youtube-nocookie.com/embed/"+m[1]};
+    if(/\.(mp4|webm|ogg|mov)$/i.test(u)) return {type:"video",src:u};
+    return null;
+  }
+  var vl=document.getElementById('vidlist');
+  var vids=(VIDEOS||[]).filter(function(v){ return v && v.url; });
+  if(!vids.length){
+    vl.innerHTML='<div class="empty">Nothing recorded yet. Short practices will be posted here as they are made, so a class is available whether or not you can be somewhere at a particular hour.</div>';
+  } else {
+    vl.innerHTML='<div class="vidgrid">'+vids.map(function(v,i){
+      return '<div class="vid"><button class="vid-frame" data-i="'+i+'" aria-label="Play '+esc(v.title)+'"><span>&#9654;&nbsp; Play</span></button>'+
+        '<div class="vid-body"><h3 class="vid-title">'+esc(v.title)+'</h3>'+
+        (v.mins?'<div class="vid-meta">'+v.mins+' minutes</div>':'')+
+        (v.blurb?'<p>'+esc(v.blurb)+'</p>':'')+'</div></div>';
+    }).join('')+'</div>';
+    vl.addEventListener('click',function(e){
+      var b=e.target.closest('.vid-frame'); if(!b) return;
+      var v=vids[+b.getAttribute('data-i')], em=embed(v.url);
+      if(!em){ window.open(v.url,'_blank','noopener'); return; }
+      b.innerHTML = em.type==='iframe'
+        ? '<iframe src="'+esc(em.src)+'?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="'+esc(v.title)+'"></iframe>'
+        : '<video src="'+esc(em.src)+'" controls autoplay playsinline></video>';
+    });
+  }
+})();
+</script>
+</body>
+</html>
