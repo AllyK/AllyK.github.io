@@ -132,7 +132,7 @@ main{
     <a href="samadhi.html" class="nav-page">Samadhi</a>
     <span class="nav-group"><a href="philosophy.html" class="nav-page current">Philosophy</a><span class="nav-caret" tabindex="0" role="button" aria-label="Philosophy submenu">&#9662;</span><span class="nav-menu"><a href="yoga-styles.html">Lineages</a><a href="the-divine.html">The Divine</a><a href="cosmic-banyan.html">Under the Banyan Tree</a></span></span>
     <span class="nav-group"><a href="life-sciences.html" class="nav-page">Life Sciences</a><span class="nav-caret" tabindex="0" role="button" aria-label="Life Sciences submenu">&#9662;</span><span class="nav-menu"><a href="yoga-therapy.html">Yoga therapy</a><a href="ayurveda.html">Ayurveda</a></span></span>
-    <a href="yoga-with-ally.html" class="nav-page current">Classes</a>
+    <a href="yoga-with-ally.html" class="nav-page current">Get involved</a>
     <a href="glossary.html" class="nav-page">Glossary</a>
     <a href="about.html" class="nav-page">About</a>
     <a href="support.html" class="nav-page">Support</a>
@@ -151,10 +151,11 @@ main{
   <p style="font-size:.86rem;color:var(--text-muted);margin-top:.6rem">Times are US Eastern. The room opens a few minutes early. You are welcome to keep your camera off the whole time.</p>
 
   <h2>Recorded practices</h2>
+  <p>These run from a few minutes to about an hour. Some are a single breath practice or one shape worked slowly, short enough to do between other things. Others are a full class. The length is on every one, so you can pick by the time you actually have rather than by what you wish you had.</p>
   <div id="vidlist"></div>
 
   <h2>What to expect</h2>
-  <p>Most classes run somewhere between twenty and sixty minutes. A mat helps and is not required; a towel, a rug or a carpeted floor all work. Two firm cushions or a folded blanket stand in for blocks, and a scarf or a belt stands in for a strap. If standing is not available to you on a given day, every class has a seated path through it, and I will cue that path aloud rather than leaving you to translate.</p>
+  <p>Live classes usually run between twenty and sixty minutes, and the recordings range from a couple of minutes to an hour. A mat helps and is not required; a towel, a rug or a carpeted floor all work. Two firm cushions or a folded blanket stand in for blocks, and a scarf or a belt stands in for a strap. If standing is not available to you on a given day, every class has a seated path through it, and I will cue that path aloud rather than leaving you to translate.</p>
   <p>Nothing is recorded without saying so first. When a class is going to be recorded, it says so in the listing above, and only my own camera and voice are kept.</p>
 
   <h2>Why it is free</h2>
@@ -304,7 +305,7 @@ var VIDEOS = [
   var vl=document.getElementById('vidlist');
   var vids=(VIDEOS||[]).filter(function(v){ return v && v.url; });
   if(!vids.length){
-    vl.innerHTML='<div class="empty">Nothing recorded yet. Short practices will be posted here as they are made, so a class is available whether or not you can be somewhere at a particular hour.</div>';
+    vl.innerHTML='<div class="empty">Nothing recorded yet. Practices will be posted here as they are made, from a few minutes to a full hour, so something is available whether or not you can be somewhere at a particular time.</div>';
   } else {
     vl.innerHTML='<div class="vidgrid">'+vids.map(function(v,i){
       return '<div class="vid"><button class="vid-frame" data-i="'+i+'" aria-label="Play '+esc(v.title)+'"><span>&#9654;&nbsp; Play</span></button>'+
