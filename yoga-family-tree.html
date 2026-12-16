@@ -55,6 +55,15 @@ mark{background:rgba(255,215,0,0.35);color:#FFD700;border-radius:2px}
 .nav-menu a:hover{color:var(--text,#f0e6d3);background:rgba(128,128,128,.16)}
 .nav-menu a.current{color:var(--gold-dk,#F0C674)}
 @media(max-width:760px){.nav-group{display:block;flex-basis:100%;width:100%}.nav-menu{position:static;display:flex;flex-wrap:wrap;gap:1px;margin:1px 0 3px;min-width:0;background:none;border:0;box-shadow:none;padding:0 0 0 12px}.nav-caret{display:none}.nav-menu a{font-size:10.5px;padding:3px 6px;opacity:.85}}
+
+.limbdef{max-width:720px;margin:1.6rem auto .2rem;padding:1.1rem 1.35rem;border-left:3px solid #FFD700;background:rgba(255,255,255,.055);border-radius:0 10px 10px 0;font-family:'DM Sans',Georgia,sans-serif}
+.limbdef .ld-term{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#FFD700;letter-spacing:.03em;margin-bottom:.4rem;line-height:1.3}
+.limbdef .ld-pos{font-family:'DM Sans',sans-serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:#9a8870;margin-left:.7rem;vertical-align:.2em}
+.limbdef .ld-line{font-size:.93rem;color:#cbbda4;line-height:1.75;margin:0 0 .55rem}
+.limbdef .ld-plain{font-size:.97rem;color:#f0e6d3;line-height:1.8;margin:0}
+.limbdef .ld-src{font-size:.78rem;color:#9a8870;line-height:1.6;margin:.65rem 0 0}
+.limbdef a{color:#FFD700;text-decoration:none;border-bottom:1px dotted currentColor}
+@media(max-width:620px){.limbdef{margin:1.2rem 1rem .2rem;padding:.95rem 1.05rem}}
 </style>
 </head>
 <body>
@@ -75,6 +84,12 @@ mark{background:rgba(255,215,0,0.35);color:#FFD700;border-radius:2px}
   <a href="about.html">About</a>
   <a href="support.html">Support</a>
 </nav>
+<section class="limbdef" aria-label="What asana is">
+  <div class="ld-term">āsana<span class="ld-pos">the third limb</span></div>
+  <p class="ld-line"><em>sthirasukham āsanam</em> &middot; &ldquo;Posture is steadily easy&rdquo; (Yoga Sutra 2.46, tr. Rama Prasada). The word itself means &ldquo;seat.&rdquo;</p>
+  <p class="ld-plain"><strong>In plain terms:</strong> a shape we can hold steadily and without strain, so the breath and the mind can settle. Everything below is how that is built in a body.</p>
+  <p class="ld-src">Sanskrit from <a href="https://www.wisdomlib.org/hinduism/book/yoga-sutras-with-commentaries/d/doc1216697.html" target="_blank" rel="noopener">Rama Prasada&rsquo;s 1924 translation</a>; plain definition after <a href="https://iep.utm.edu/yoga/" target="_blank" rel="noopener">Edwin Bryant</a>.</p>
+</section>
 <div id="app" style="max-width:860px;margin:0 auto;padding-bottom:2rem"></div>
 <script src="pose-data.js"></script>
 <script>

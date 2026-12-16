@@ -92,6 +92,18 @@ main{
   padding-left:clamp(1.15rem, 4vw, 2.75rem) !important;
   padding-right:clamp(1.15rem, 4vw, 2.75rem) !important;
 }
+
+.limbs{width:100%;border-collapse:collapse;margin:1rem 0 .4rem;font-size:14px}
+.limbs th{text-align:left;font-family:'DM Sans',sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);font-weight:500;padding:0 .7rem .45rem 0;border-bottom:1px solid var(--border)}
+.limbs td{padding:.65rem .7rem .65rem 0;border-bottom:1px solid var(--border-lt);vertical-align:top;color:var(--text-mid);line-height:1.65}
+.limbs tr:last-child td{border-bottom:none}
+.limbs .l-n{color:var(--text-muted);font-size:12px;white-space:nowrap;width:1%}
+.limbs .l-name{font-family:'Cormorant Garamond',serif;font-size:1.12rem;color:var(--gold-dk);white-space:nowrap}
+.limbs .l-name a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--gold-lt)}
+.limbs .l-name a:hover{border-bottom-color:var(--gold)}
+.limbs .l-skt{display:block;font-family:'DM Sans',sans-serif;font-size:11px;color:var(--text-muted);letter-spacing:.02em;margin-top:.1rem}
+.limbs .l-su{color:var(--text-muted);font-size:12px;white-space:nowrap}
+@media(max-width:640px){.limbs,.limbs tbody,.limbs tr,.limbs td{display:block;width:100%}.limbs thead{display:none}.limbs td{border:none;padding:.15rem 0}.limbs tr{border-bottom:1px solid var(--border-lt);padding:.7rem 0}.limbs .l-n{display:none}}
 </style>
 </head>
 <body>
@@ -119,6 +131,23 @@ main{
 <main>
   <h1>Philosophy</h1>
   <div class="subtitle">Where the practice came from, and what it is pointed at</div>
+
+  <h2>The eight limbs, defined</h2>
+  <p>Patanjali lists them in one line, <em>yamaniyamāsanaprāṇāyāmapratyāhāradhāraṇādhyānasamādhayo&rsquo;ṣṭāv aṅgāni</em>, the eight limbs of yoga (Yoga Sutra 2.29). Each one is defined in a single sutra of its own, and each page below opens with that definition before anything else.</p>
+  <table class="limbs">
+    <thead><tr><th></th><th>Limb</th><th>Sutra</th><th>What it is</th></tr></thead>
+    <tbody>
+    <tr><td class="l-n">1</td><td class="l-name"><a href="yama.html">Yama</a><span class="l-skt">yama</span></td><td class="l-su">2.30</td><td>The five restraints: non-harming, truthfulness, non-stealing, wise use of energy, non-grasping. How we treat everything outside ourselves.</td></tr>
+    <tr><td class="l-n">2</td><td class="l-name"><a href="niyama.html">Niyama</a><span class="l-skt">niyama</span></td><td class="l-su">2.32</td><td>The five observances: purity, contentment, disciplined effort, self-study, surrender. How we treat ourselves.</td></tr>
+    <tr><td class="l-n">3</td><td class="l-name"><a href="yoga-family-tree.html">Asana</a><span class="l-skt">āsana</span></td><td class="l-su">2.46</td><td>A shape held steadily and without strain. The word means &ldquo;seat.&rdquo;</td></tr>
+    <tr><td class="l-n">4</td><td class="l-name"><a href="pranayama.html">Pranayama</a><span class="l-skt">prāṇāyāma</span></td><td class="l-su">2.49</td><td>Regulating the incoming and outgoing breaths: lengthened, slowed, or paused.</td></tr>
+    <tr><td class="l-n">5</td><td class="l-name"><a href="pratyahara.html">Pratyahara</a><span class="l-skt">pratyāhāra</span></td><td class="l-su">2.54</td><td>Withdrawal from sense objects. The senses stop reaching outward and follow attention inward.</td></tr>
+    <tr><td class="l-n">6</td><td class="l-name"><a href="dharana.html">Dharana</a><span class="l-skt">dhāraṇā</span></td><td class="l-su">3.1</td><td>Fixing the mind on one place. Attention held on one point on purpose.</td></tr>
+    <tr><td class="l-n">7</td><td class="l-name"><a href="meditation.html">Dhyana</a><span class="l-skt">dhyāna</span></td><td class="l-su">3.2</td><td>One-pointedness of the mind on one image. The same holding, once it stops taking effort.</td></tr>
+    <tr><td class="l-n">8</td><td class="l-name"><a href="samadhi.html">Samadhi</a><span class="l-skt">samādhi</span></td><td class="l-su">3.3</td><td>That same meditation when the object alone shines. The watcher, the watching and the watched settle into one.</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:12.5px;color:var(--text-muted);margin:.3rem 0 0">Sanskrit from <a class="inline" href="https://www.wisdomlib.org/hinduism/book/yoga-sutras-with-commentaries/d/doc1216680.html" target="_blank" rel="noopener">Rama Prasada&rsquo;s 1924 translation</a> of the Yoga Sutras with Vyasa and Vachaspati Mishra; plain definitions after <a class="inline" href="https://iep.utm.edu/yoga/" target="_blank" rel="noopener">Edwin Bryant</a>. Each limb has its own page, linked above.</p>
 
   <h2>Why this page exists</h2>
   <p>The eight limbs describe what to do. They say very little about where any of it came from, who carried it here, or what the whole arrangement is aimed at. Those questions have their own literature, and on this site they have their own three pages. This is the door to them.</p>

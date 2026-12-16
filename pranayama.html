@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Breath — Pranayama — The Living Practice</title>
+<title>Pranayama — The Living Practice</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');
 
@@ -52,6 +52,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
 .hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:400;letter-spacing:.04em;line-height:1.12;margin-bottom:.4rem;
   background:linear-gradient(110deg,#5AE8C8 0%,#F0C674 45%,#FF9E80 100%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-skt{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--text-muted);letter-spacing:.18em;font-size:1.05rem;margin-bottom:.35rem}
 .hero-subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(.95rem,2.4vw,1.18rem);color:var(--text-muted);letter-spacing:.08em;max-width:640px;margin:0 auto}
 
 main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:1.2rem 1.2rem 4rem}
@@ -179,6 +180,15 @@ main{
   padding-left:clamp(1.15rem, 4vw, 2.75rem) !important;
   padding-right:clamp(1.15rem, 4vw, 2.75rem) !important;
 }
+
+.limbdef{max-width:720px;margin:1.8rem auto .4rem;padding:1.1rem 1.35rem;border-left:3px solid var(--gold);background:rgba(128,128,128,.08);border-radius:0 10px 10px 0}
+.limbdef .ld-term{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold);letter-spacing:.03em;margin-bottom:.4rem;line-height:1.3}
+.limbdef .ld-pos{font-family:'DM Sans',sans-serif;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-muted);margin-left:.7rem;vertical-align:.2em}
+.limbdef .ld-line{font-size:.93rem;color:var(--text-mid);line-height:1.75;margin:0 0 .55rem}
+.limbdef .ld-plain{font-size:.97rem;color:var(--text);line-height:1.8;margin:0}
+.limbdef .ld-src{font-size:.78rem;color:var(--text-muted);line-height:1.6;margin:.65rem 0 0}
+.limbdef a{color:var(--gold);text-decoration:none;border-bottom:1px dotted currentColor}
+@media(max-width:620px){.limbdef{margin:1.4rem 1rem .4rem;padding:.95rem 1.05rem}}
 </style>
 </head>
 <body>
@@ -223,9 +233,17 @@ main{
       <circle cx="160" cy="110" r="4" fill="#F0C674"/>
     </svg>
   </div>
-  <h1 class="hero-title">Breath</h1>
-  <p class="hero-subtitle">Prāṇa, the life force, and āyāma, its expansion: a searchable field guide to the breath practices</p>
+  <h1 class="hero-title">Pranayama</h1>
+  <div class="hero-skt">prāṇāyāma &middot; the fourth limb &middot; breath</div>
+  <p class="hero-subtitle">A searchable field guide to the breath practices</p>
 </header>
+
+<section class="limbdef" aria-label="What prāṇāyāma is">
+  <div class="ld-term">prāṇāyāma<span class="ld-pos">the fourth limb</span></div>
+  <p class="ld-line"><em>tasmin sati śvāsapraśvāsayor gativicchedaḥ prāṇāyāmaḥ</em> &middot; once the seat is steady, the movement of the in-breath and the out-breath is interrupted (Yoga Sutra 2.49). Edwin Bryant glosses it as &ldquo;the regulation of the incoming and outgoing breaths.&rdquo;</p>
+  <p class="ld-plain"><strong>In plain terms:</strong> prāṇa, the life force, and āyāma, its extension. The breath is deliberately lengthened, slowed, or paused, once the seat is steady enough to allow it.</p>
+  <p class="ld-src">Sanskrit from <a href="https://www.wisdomlib.org/hinduism/book/yoga-sutras-with-commentaries/d/doc1216700.html" target="_blank" rel="noopener">Rama Prasada&rsquo;s 1924 translation</a>; plain definition after <a href="https://iep.utm.edu/yoga/" target="_blank" rel="noopener">Edwin Bryant</a>.</p>
+</section>
 
 <main id="content">
 
