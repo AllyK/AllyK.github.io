@@ -897,7 +897,7 @@ if(typeof POSE_VARIATIONS!=="undefined"){
     });
   });
 }
-let SEL=null,TAB="prime",CHAKRA_SEL=null,SQ="",POP=null;
+let SEL=null,TAB="prime",CHAKRA_SEL=null,SQ=(function(){try{return new URLSearchParams(location.search).get("q")||"";}catch(e){return "";}})(),POP=null;
 
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function hi(t,q){if(!q) return esc(t);var i=t.toLowerCase().indexOf(q.toLowerCase());if(i<0) return esc(t);return esc(t.slice(0,i))+"<mark>"+esc(t.slice(i,i+q.length))+"</mark>"+esc(t.slice(i+q.length));}
@@ -1529,5 +1529,6 @@ document.getElementById('lp-fb-form').addEventListener('submit',function(e){
   });
 })();
 </script>
+<script src="search.js" defer></script>
 </body>
 </html>
