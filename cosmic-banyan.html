@@ -492,6 +492,8 @@ const POSES = {
        conn:'Arjuna\'s defining implement is his bow. The Bhagavad Gita begins at the moment he drops it. This pose is the shape of readiness before release: the body fully drawn back, everything coiled in preparation. What Krishna teaches Arjuna is the ability to be this bow, completely committed to the action, while releasing all attachment to where the arrow lands.'},
    35:{en:'Happy Baby Pose',       skt:'Ananda Balasana',
        conn:'Named for the divine infant at play. The pose recalls the quality of Baby Krishna in Vrindavan: complete, unself-conscious delight, a being whose whole existence is oriented toward joy rather than purpose or achievement. The tradition calls this quality leela. To find it in the body is to remember a mode of presence that precedes every agenda.'},
+  418:{en:'Mountain Pose',         skt:'Tadasana',
+       conn:'The shape of the god on the brick. A small patch of ground, weight even through both feet, nothing to do and nowhere to go. Teachers sometimes set the hands at the waist here, which is the stance the Pandharpur image holds.'},
   401:{en:'Corpse Pose',           skt:'Savasana',
        conn:'The pose in which Chapter 2 of the Gita is rehearsed. Lying completely still, releasing effort, identity, and control, the practitioner spends a few minutes as what remains when the garment of the body is set down (Gita 2.22). The tradition places it at the end of practice as a conscious meditation on letting go.'},
   402:{en:'Tortoise Pose',         skt:'Kurmasana',
@@ -529,6 +531,10 @@ const POSES = {
 };
 
 const CHARACTERS = {
+  vitthala:    {name:'Vitthala',        role:'Deity',       color:'#9C5F3E', story:'The brick',
+    desc:'The god of Pandharpur, also called Vithoba and Panduranga, understood by the Marathi poet-saints as Krishna. He stands on a brick with his hands on his hips, waiting, because a devotee asked him to. The Varkari pilgrims walk to him every year.'},
+  pundalik:    {name:'Pundalik',        role:'Devotee',     color:'#9C5F3E', story:'The brick',
+    desc:'The son who was caring for his elderly parents when the god arrived at his door. He threw out a brick for the god to stand on and asked him to wait. The tradition treats his choice as the right one: the duty in front of him was the worship.'},
   shiva:       {name:'Shiva',           role:'Deity',       color:'#C8762E', story:'Shiva &amp; Sati',
     desc:'The Adi Yogi, the first yogi, and the source of all yogic knowledge. Simultaneously the great ascetic who has burned away all attachment and the passionate devotee who is undone by love. The Tandava, his cosmic dance, is the rhythm of creation and dissolution. Every yoga practice that works with energy, breath, or meditation traces its lineage to Shiva.'},
   sati:        {name:'Sati / Parvati',  role:'Shakti',      color:'#C8762E', story:'Shiva &amp; Sati',
@@ -1053,6 +1059,37 @@ In the midst of the dance, the gopis felt a moment of pride, surely we are the m
     ],
   },
   {
+    id:'s14', color:'#9C5F3E',
+    title:'The brick: the god who waits for Pundalik',
+    source:'The Varkari tradition of Pandharpur, and Tukaram&rsquo;s abhanga Sundar Te Dhyan',
+    thisStory:'A son is busy caring for his parents when the god arrives at the door. He throws down a brick for the god to stand on and asks him to wait, and the god waits. The whole teaching of service sits in that brick.',
+    characterIds:['vitthala','pundalik'],
+    sources:[
+      {label:'Macnicol, Psalms of Maratha Saints: One Hundred and Eight Hymns Translated from the Marathi (1919)', url:'https://archive.org/download/psalmsofmarathas00macnrich/psalmsofmarathas00macnrich_bw.pdf'},
+      {label:'Dhere, Rise of a Folk God: Vitthal of Pandharpur (Oxford University Press, 2011)', url:'https://academic.oup.com/book/27754'},
+      {label:'Phadnis, translation of Tukaram&rsquo;s abhanga Sundar Te Dhyan', url:'https://sainttukaramgathatranslation.blogspot.com/2017/07/tukaram-gatha-abhang-14-sundar-te-dhyan.html'},
+      {label:'Harrison, Sundar Te Dhyan, on Into The Forest (Community Music, 2024)', url:'https://www.deezer.com/en/album/665472251'},
+    ],
+    sections:[
+      {heading:'The brick',
+       text:`Pandharpur sits on the river Bhima in Maharashtra, and the god who stands in its temple is Vitthala, also called Vithoba and Panduranga. The Marathi poet-saints who sang to him understood him as Krishna.
+The story the pilgrims tell is about a son. Pundalik was caring for his elderly parents when the god arrived at his door. Instead of breaking off what he was doing, he threw a brick out behind him for the visitor to stand on and asked him to wait. The god waited. Nicol Macnicol, who translated a hundred and eight Marathi hymns into English in 1919, gives the legend in a footnote: Pundalik was attending to his parents, and the god waited patiently.
+He is still waiting. The image in the temple stands on that brick, hands resting on the hips, in no hurry at all.`},
+      {heading:'Standing on the brick',
+       text:`The brick is in the name. A common traditional reading takes Vitthala from <em>vit</em>, a brick, and <em>thal</em>, standing: the one who stands on a brick. That reading belongs to the tradition rather than to settled philology, and Macnicol records that some scholars instead derive the name from Vishnu. The brick in the poetry is not in doubt.
+Tukaram, the seventeenth-century Varkari poet, opens one of his best-known abhangas with the beautiful form standing on the brick, hands at the waist. Macnicol notes that &ldquo;standing on the brick&rdquo; is a phrase Tukaram uses often. That abhanga is Sundar Te Dhyan, and Jahnavi Harrison records it on her album Into The Forest.
+The stance carries as much as the brick does. Arms akimbo, hands on the hips, weight even on both feet. It is the posture of someone who has arrived early and is content to wait.`},
+      {heading:'We are each a brick',
+       text:`The teaching is plain. Pundalik does not leave his parents to greet the god, and the story treats that as the right choice. The duty in front of him is the worship, and the ritual can wait. Devotion here is measured by what gets done for the person in the room.
+Gopi, my teacher at Bhakti Yoga DC, put the other half of it this way: we are each one of us a brick. The brick in the story is ordinary, unconsecrated, and thrown rather than placed. It is still enough. What it offers is somewhere for the divine to stand while the work of caring for someone gets finished.`},
+      {heading:'In the poses',
+       text:`<p><span class="pose-link" data-id="418">Mountain Pose (Tadasana)</span> is the image in a shape: standing still on a small patch of ground, going nowhere, doing nothing that shows.</p>
+<p><span class="pose-link" data-id="403">Equal Standing (Samasthiti)</span> adds the quality the story turns on. <em>Sama</em>, even; <em>sthiti</em>, standing. The god on the brick stands evenly and waits, which is the instruction in this pose too.</p>
+<p><span class="pose-link" data-id="363">Humble Warrior Prayer (Bhakti Virabhadrasana)</span> and <span class="pose-link" data-id="407">Salutation Seal (Anjali Mudra)</span> carry the devotional half: strength that bows, and the hands brought together at the heart.</p>`},
+    ],
+    questions:[],
+  },
+  {
     id:'s7', color:'#6C5CB8',
     title:'The yogi who runs out of life: Arjuna\'s question about the path',
     source:'Bhagavad Gita, Chapter 6 (Dhyana Yoga)',
@@ -1475,6 +1512,10 @@ const STORY_META = {
     evidence:[
       {label:'Sahdra, Shaver & Brown 2010: measuring nonattachment (J Personality Assessment)',url:'https://www.tandfonline.com/doi/abs/10.1080/00223890903425960'},
     ]},
+  s14:{archetypes:['The Deity','The Devotee'],yamas:['Ahimsa','Aparigraha'],poses:[418,403,363,407],
+    evidence:[
+      {label:'Curry and colleagues 2018: acts of kindness and the wellbeing of the person performing them (Journal of Experimental Social Psychology, open access)',url:'https://ora.ox.ac.uk/objects/uuid:4701365b-5760-4ece-a390-857a5f7b3c0c'},
+    ]},
   s13:{archetypes:['The Goddess','The Destroyer','The Mother','The Demon King'],yamas:['Ahimsa','Satya'],poses:[416,417,335,401],
     evidence:[
       {label:'Ford et al. 2010: anger, when it is adaptive rather than destructive (Emotion Review)',url:'https://journals.sagepub.com/doi/10.1177/1754073910374661'},
@@ -1847,7 +1888,7 @@ pills.forEach(p=>{
     if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
   });
 });
-const sectionIds = ['section-intro','section-directory','section-cantos','section-s1','section-s2','section-s3','section-s4','section-s5','section-s8','section-s6','section-s7','section-s9','section-s10','section-s11','section-s13','section-s12','section-characters'];
+const sectionIds = ['section-intro','section-directory','section-cantos','section-s1','section-s2','section-s3','section-s4','section-s5','section-s8','section-s6','section-s14','section-s7','section-s9','section-s10','section-s11','section-s13','section-s12','section-characters'];
 const pillMap = {};
 pills.forEach(p=>{ if(p.dataset.target) pillMap[p.dataset.target]=p; });
 let scrollTimer;
